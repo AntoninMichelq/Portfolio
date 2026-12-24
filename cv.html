@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV d'Antonin Michel, L3 informatique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="img/marque.svg">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/sg-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/sg-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/sg-700.woff2) format("woff2"); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #e4ecdc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10.6pt/1.45 "Schibsted Grotesk", system-ui, sans-serif; color: #14211a; background: #fff; width: 210mm; margin: 0 auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .5pt; }
+header { background: #cfe3b8; padding: 9mm 16mm 8mm; display: grid; grid-template-columns: 1fr 29mm; gap: 6mm; align-items: center; }
+header img { width: 29mm; height: 29mm; border-radius: 50%; display: block; }
+h1 { font-size: 27pt; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+.role { font-size: 13pt; margin-top: 1.5mm; }
+.links { margin-top: 4mm; display: flex; flex-wrap: wrap; gap: 1mm 5mm; font-size: 10pt; }
+main { padding: 7mm 16mm 0; }
+section { display: grid; grid-template-columns: 34mm 1fr; gap: 0 8mm; padding: 3.7mm 0 3.5mm; border-top: .5pt solid #c3cfbd; }
+section:first-child { border: 0; padding-top: 0; }
+h2 { font-size: 11.5pt; font-weight: 500; color: #235c42; }
+h3 { font-size: 11.5pt; font-weight: 500; }
+.item + .item { margin-top: 2.8mm; }
+.row { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+.when { color: #51605a; white-space: nowrap; }
+.soft { color: #51605a; }
+dl { display: grid; grid-template-columns: 31mm 1fr; gap: 1.1mm 4mm; }
+dt { font-weight: 500; } dd { margin: 0; }
+@media screen and (max-width: 820px) {
+  body { width: auto; font-size: 16px; } header, main { padding: 24px 20px; } header { grid-template-columns: 1fr 84px; gap: 16px; } header img { width: 84px; height: 84px; }
+  h1 { font-size: 32px; } section { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; } .row { flex-direction: column; gap: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } .links a { padding-block: 9px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Antonin Michel</h1>
+    <p class="role">Étudiant en L3 informatique. Stage du 5 avril au 30 mai 2027.</p>
+    <p class="links"><a href="mailto:antoninm98@gmail.com">antoninm98@gmail.com</a><a href="https://portfolio-antonin-michel.vercel.app/">portfolio-antonin-michel.vercel.app</a><a href="https://github.com/AntoninMichelq">github.com/AntoninMichelq</a></p>
+  </div>
+  <img src="img/portrait-cv.jpg" alt="Portrait d'Antonin Michel" width="360" height="360">
+</header>
+<main>
+  <section>
+    <h2>Recherche</h2>
+    <p>Un stage de 8 semaines, avec convention, en développement logiciel, de préférence en C# et .NET. Curieux et rigoureux, je m'adapte vite et j'aime travailler en équipe.</p>
+  </section>
+  <section>
+    <h2>Expérience</h2>
+    <div>
+      <div class="item"><div class="row"><h3>Stagiaire développeur C# / .NET</h3><span class="when">Avril à mai 2026</span></div><p>SLB, Montpellier</p><p class="soft">Développement et refactorisation de composants d'interface en C# et WPF, suivant le modèle MVVM.</p></div>
+      <div class="item"><div class="row"><h3>Opérateur d'assemblage de câbles</h3><span class="when">Étés 2024, 2025 et 2026</span></div><p>Axon' Cable</p><p class="soft">Assemblage et contrôle qualité, en équipe sur ligne de production.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Projets</h2>
+    <div>
+      <div class="item"><div class="row"><h3>Wonder Parks Tycoon</h3><span class="when">C#, .NET 9, Godot</span></div><p class="soft">Jeu de gestion publié sur Android et Windows : 36 600 lignes de C#, recherche de chemin, sauvegarde protégée, tests.</p></div>
+      <div class="item"><div class="row"><h3>SCode</h3><span class="when">Rust, Python, PyQt6</span></div><p class="soft">Éditeur de code pour étudiants, sous Linux et Windows : débogueur, terminal, SSH, lecteur PDF. Versions compilées et vérifiées par GitHub Actions.</p></div>
+      <div class="item"><div class="row"><h3>Saccage tout !</h3><span class="when">C++, Unreal Engine 5</span></div><p class="soft">Jeu à la troisième personne où l'on incarne un chien. Démo en préparation.</p></div>
+      <div class="item"><div class="row"><h3>Carnet d'entretien automobile</h3><span class="when">React Native, Expo</span></div><p class="soft">Application mobile qui remplace le carnet papier : scan de QR code et rappels.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Formation</h2>
+    <div>
+      <div class="item"><div class="row"><h3>Licence informatique, L3 en cours</h3><span class="when">2024 à 2027</span></div><p>Université de Reims Champagne-Ardenne</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Compétences</h2>
+    <dl>
+      <dt>Langages</dt><dd>C#, Java, Python, C et C++, Rust, TypeScript, HTML et CSS</dd>
+      <dt>Interfaces</dt><dd>WPF (MVVM), Swing, JavaFX, PyQt6, React, React Native</dd>
+      <dt>Outils</dt><dd>Git, GitHub Actions, Azure DevOps, Gradle, bases de données</dd>
+      <dt>Jeux</dt><dd>Unity, Godot, Unreal Engine 5</dd>
+      <dt>Langues</dt><dd>Français, anglais (B2)</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Loisirs</h2>
+    <p>Échecs, jeux vidéo et osu!, un jeu de rythme (top 5 000 mondial en novembre 2026).</p>
+  </section>
+</main>
+</body>
+</html>

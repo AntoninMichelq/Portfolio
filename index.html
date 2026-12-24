@@ -3,131 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antonin Michel, étudiant en informatique</title>
-<meta name="description" content="Portfolio d'Antonin Michel, étudiant en licence informatique à Reims. Logiciels, jeux et applications. Recherche un stage pour avril et mai 2027.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Antonin Michel, étudiant en informatique">
-<meta property="og:description" content="Logiciels, jeux et applications. Recherche un stage pour avril et mai 2027.">
+<title>Portfolio - 4nto, Antonin Michel, développeur C# et jeux</title>
+<meta name="description" content="Antonin Michel, étudiant en L3 informatique. Stage en C# et .NET chez SLB, un jeu de 36 600 lignes de C#, un éditeur de code en Rust. Cherche un stage du 5 avril au 30 mai 2027.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#cfe3b8">
+<link rel="canonical" href="https://portfolio-antonin-michel.vercel.app/">
+<meta property="og:title" content="Antonin Michel, développeur C# et jeux">
+<meta property="og:description" content="Étudiant en L3 informatique. Cherche un stage du 5 avril au 30 mai 2027.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://portfolio-antonin-michel.vercel.app/">
 <meta property="og:image" content="https://portfolio-antonin-michel.vercel.app/img/partage.png">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preload" href="fonts/sg-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/marque.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="img/marque-64.png">
+<link rel="apple-touch-icon" href="img/marque-180.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anime');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Antonin Michel","url":"https://portfolio-antonin-michel.vercel.app/","email":"mailto:antoninm98@gmail.com","jobTitle":"Étudiant en L3 informatique","affiliation":{"@type":"CollegeOrUniversity","name":"Université de Reims Champagne-Ardenne"},"knowsAbout":["C#",".NET","WPF","MVVM","Rust","Python","C++","Godot","Unreal Engine"],"sameAs":["https://github.com/AntoninMichelq"]}
+</script>
 </head>
 <body>
-<a class="skip" href="#projets">Aller aux projets</a>
+<a class="saut" href="#parcours">Aller au parcours</a>
+<header class="tete"><a href="#haut">Antonin Michel</a><nav aria-label="Menu"><a href="#wonder">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav></header>
 
-<header class="wrap top">
-  <a class="brand" href="#haut"><img src="img/avatar.webp" alt="" width="32" height="32">Antonin Michel</a>
-  <nav aria-label="Menu principal">
-    <a href="#projets">Projets</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<main>
+  <div id="voyage">
+    <div class="scene" id="scene">
+      <canvas id="gl" aria-hidden="true"></canvas>
 
-<main id="haut">
-  <section class="wrap intro">
-    <h1>Je développe des logiciels et des jeux.</h1>
-    <p class="lead">Je m'appelle Antonin, je suis en troisième année de licence informatique à Reims. Je cherche un <strong>stage pour avril et mai 2027</strong>.</p>
-    <p class="actions">
-      <a class="btn" href="#contact">Me contacter</a>
-      <a class="link" href="https://github.com/AntoninMichelq">GitHub</a>
-    </p>
-  </section>
+      <section class="arret accueil" id="haut" style="--fond: #cfe3b8; --encre: #12291d">
+        <h1><span>Antonin</span> <span>Michel</span></h1>
+        <div class="bas">
+          <p>Je développe des logiciels et des jeux.</p>
+          <p>Étudiant en troisième année de licence informatique, passé par SLB en C# et .NET.</p>
+          <p><strong>Stage du 5&nbsp;avril au 30&nbsp;mai&nbsp;2027.</strong></p>
+          <div class="boutons"><a class="btn" href="cv-antonin-michel.pdf">Voir mon CV</a><a class="lien" href="#contact">Me contacter</a></div>
+        </div>
+      </section>
 
-  <section class="wrap" id="projets">
-    <h2>Projets</h2>
-
-    <article class="project wide">
-      <div class="shot"><img src="img/scode.webp" alt="SCode : un script Python ouvert dans l'éditeur, avec le terminal intégré en dessous" width="1300" height="760"></div>
-      <div class="about">
-        <h3>SCode</h3>
-        <p>Un éditeur de code pour étudiants, sous Linux et Windows. Le code, les pages de cours et les PDF tiennent dans la même fenêtre, avec un terminal et un débogueur Python. Anciennement StudentCode.</p>
-        <p class="tech">Rust, Python, PyQt6</p>
-        <p class="links"><a class="link" href="https://github.com/AntoninMichelq/studentCode/releases">Télécharger</a><a class="link" href="https://github.com/AntoninMichelq/studentCode">Code source</a><span class="fresh" data-repo="studentCode"></span></p>
-      </div>
-    </article>
-
-    <div class="grid">
-      <article class="project">
-        <div class="shot phones"><img src="img/wonder-parc.webp" alt="Wonder Parks Tycoon : vue du zoo et de ses enclos" width="540" height="1170" loading="lazy"><img src="img/wonder-enclos.webp" alt="Wonder Parks Tycoon : les enclos des flamants et des manchots" width="540" height="1170" loading="lazy"></div>
-        <div class="about">
-          <h3>Wonder Parks Tycoon</h3>
-          <p>Un jeu de gestion où l'on construit son zoo, avec 120 animaux rares à collectionner. Gratuit, en français et en anglais.</p>
-          <p class="tech">Godot, Android et Windows</p>
-          <p class="links"><a class="link" href="https://wonder-parks-tycoon.vercel.app/">Installer le jeu</a></p>
+      <article class="arret projet haut" id="wonder" style="--fond: #f0a04b; --encre: #2c1503">
+        <h2>Wonder Parks Tycoon</h2>
+        <div class="cadre"><img src="img/wonder-zoo.webp" alt="Le zoo de jour, de nuit, et son aquarium" width="600" height="1067" loading="lazy"></div>
+        <div class="fiche">
+          <p>Un jeu de gestion : on construit son zoo, on l'agrandit et on collectionne les 120 apparences des animaux.</p>
+          <p class="tech">C#, .NET 9, Godot 4<br>Gratuit sur Android et Windows</p>
+          <div class="boutons"><a class="btn" href="https://wonder-parks-tycoon.vercel.app/">Installer le jeu</a>
+            <details><summary class="lien">Dans le code</summary>
+              <div class="dedans"><ul>
+                <li>36 600 lignes de C#. Le jeu a commencé en GDScript, puis j'ai fait passer tout son code à .NET.</li>
+                <li>Les visiteurs suivent la recherche de chemin A* de Godot : une allée coûte moins cher que l'herbe, et mon code lisse ensuite le trajet.</li>
+                <li>La sauvegarde s'écrit dans un fichier temporaire, puis remplace l'ancienne, gardée en copie de secours.</li>
+                <li>2 700 lignes de tests sur les comptes, la navigation, l'éditeur et le classement.</li>
+              </ul><p class="doux">Le dépôt est privé : je montre le code en entretien.</p></div>
+            </details>
+          </div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot film"><video src="video/saccage-tout.mp4" poster="img/saccage.webp" controls preload="none" playsinline width="1280" height="720" aria-label="Bande-annonce de Saccage tout !"></video></div>
-        <div class="about">
-          <h3>Saccage tout !</h3>
-          <p>Un petit jeu à la troisième personne où l'on joue mon chien : trois minutes pour retourner la maison avant le retour de son maître.</p>
-          <p class="tech">Unreal Engine 5, C++</p>
-          <p class="links"><span class="fresh">Démo en cours de développement</span></p>
+      <article class="arret projet" id="scode" style="--fond: #93bb74; --encre: #0f2412">
+        <h2>SCode</h2>
+        <div class="cadre"><img src="img/scode-debogueur-1120.webp" alt="Le débogueur arrêté sur une ligne, avec les variables à droite" width="1120" height="674" loading="lazy"></div>
+        <div class="fiche">
+          <p>Un éditeur de code pour étudiants : le programme, le cours en PDF et le terminal tiennent dans la même fenêtre.</p>
+          <p class="tech">Rust, Python, PyQt6<br>Pour Linux et Windows</p>
+          <div class="boutons"><a class="btn" href="https://github.com/AntoninMichelq/studentCode/releases">Télécharger</a><a class="lien second" href="https://github.com/AntoninMichelq/studentCode">Code source</a>
+            <details><summary class="lien">Dans le code</summary>
+              <div class="dedans"><ul>
+                <li>Une première version en Python, puis une réécriture en Rust, plus légère : 14 000 lignes et 40 tests.</li>
+                <li>Débogueur pas à pas, vrai terminal, connexion aux machines de TP en SSH, mode Vim.</li>
+                <li>Dans la prochaine version, un vieux fichier garde ses accents Latin-1 et ses fins de ligne Windows.</li>
+                <li>Chaque version est compilée, vérifiée et publiée pour les deux systèmes par GitHub Actions.</li>
+              </ul><p class="doux" data-repo="studentCode"></p></div>
+            </details>
+          </div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot"><img src="img/langues.webp" alt="Apprendre les langues : choix entre japonais, espagnol, coréen, russe et chinois" width="1400" height="875" loading="lazy"></div>
-        <div class="about">
-          <h3>Apprendre les langues</h3>
-          <p>Une application web pour apprendre le japonais, l'espagnol, le coréen, le russe ou le chinois : leçons, grammaire et révisions espacées.</p>
-          <p class="tech">TypeScript, Vite</p>
-          <p class="links"><a class="link" href="https://antoninmichelq.github.io/apprendre-les-langues/">Essayer</a><a class="link" href="https://github.com/AntoninMichelq/apprendre-les-langues">Code source</a><span class="fresh" data-repo="apprendre-les-langues"></span></p>
+      <article class="arret projet" id="saccage" style="--fond: #0f6f68; --encre: #fdf3e4">
+        <h2>Saccage tout !</h2>
+        <div class="cadre"><img src="img/saccage.webp" alt="Le chien attrape un coussin et le secoue, les plumes volent" width="1280" height="720" loading="lazy"></div>
+        <div class="fiche">
+          <p>On incarne mon chien : trois minutes pour retourner la maison avant le retour de son maître.</p>
+          <p class="tech">C++, Unreal Engine 5<br>En cours, à la manette ou au clavier</p>
+          <div class="boutons"><a class="btn" href="video/saccage-tout.mp4" id="bande">Bande-annonce</a>
+            <details><summary class="lien">Dans le code</summary>
+              <div class="dedans"><ul>
+                <li>La marche, le trot et le galop avancent selon la distance parcourue, pour que les pattes ne glissent pas.</li>
+                <li>5 700 lignes de C++ : déplacements, objets à mordre, à tirer et à casser, score, caméra, interface.</li>
+                <li>Jouable à la manette ou au clavier. La démo n'est pas encore publiée.</li>
+              </ul><p class="doux">Modèles : <a href="https://sketchfab.com/3d-models/a89b49b3d9c647a8805d8d5287f47f48">Dog</a> de Yury Misiyuk et <a href="https://sketchfab.com/3d-models/48db6facb4b64e99b60f36b8c01185e1">Fiat Punto GT</a> de karolmiklas, modifiés (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>), Microsoft Rocketbox (MIT), Poly Haven (CC0). Musique et voix générées par IA.</p></div>
+            </details>
+          </div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot phones one"><img src="img/tastetok.webp" alt="TasteTok : écran d'accueil, « Ce soir, on mange quoi ? »" width="620" height="1342" loading="lazy"></div>
-        <div class="about">
-          <h3>TasteTok</h3>
-          <p>Des vidéos de plats qui deviennent des recettes en un geste. Prototype réalisé à quatre pour un projet de création d'entreprise.</p>
-          <p class="tech">Prototype web</p>
-          <p class="links"><a class="link" href="https://antoninmichelq.github.io/TasteTok/">Voir le prototype</a></p>
+      <article class="arret projet" id="suite" style="--fond: #1d1450; --encre: #efeaff">
+        <h2>Suite de six</h2>
+        <div class="cadre"><img src="img/suite-de-six.webp" alt="Une partie contre le bot difficile" width="1200" height="750" loading="lazy"></div>
+        <div class="fiche">
+          <p>Un puzzle de billes inspiré de 6-Ball Puzzle, seul, contre un bot ou à deux en ligne.</p>
+          <p class="tech">JavaScript, Canvas, WebRTC<br>Jouable dans le navigateur</p>
+          <div class="boutons"><a class="btn" href="suite-de-six/">Jouer maintenant</a><a class="lien second" href="https://github.com/AntoninMichelq/suitedesix">Code source</a>
+            <details><summary class="lien">Dans le code</summary>
+              <div class="dedans"><ul>
+                <li>Le bot simule chaque placement possible avant de jouer.</li>
+                <li>Le mode à deux relie directement les deux navigateurs.</li>
+              </ul></div>
+            </details>
+          </div>
         </div>
       </article>
+
+      <article class="arret projet" id="osu" style="--fond: #ff6f9f; --encre: #33051a">
+        <h2>osu-trainer</h2>
+        <div class="cadre"><img src="img/osu-trainer.webp" alt="Un niveau accéléré 1,25 fois, avec sa nouvelle difficulté" width="1080" height="675" loading="lazy"></div>
+        <div class="fiche">
+          <p>Change la vitesse et la difficulté d'un niveau du jeu osu!, pour s'entraîner.</p>
+          <p class="tech">Rust, egui<br>Pour Windows</p>
+          <div class="boutons"><a class="btn" href="https://github.com/AntoninMichelq/osu-trainer-rs">Code source</a>
+            <details><summary class="lien">Dans le code</summary>
+              <div class="dedans"><ul>
+                <li>Réécriture en Rust d'un outil existant, en cinq modules séparés.</li>
+                <li>Les tests contrôlent le calage du son après le changement de vitesse.</li>
+              </ul></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <div class="commandes" id="commandes" hidden><button type="button" id="pause">Pause</button><nav id="pas" aria-label="Aller à un projet"></nav></div>
     </div>
+  </div>
 
-    <h3 class="sub">Et aussi</h3>
-    <ul class="rows">
-      <li><span class="name"><a href="https://github.com/AntoninMichelq/osu-trainer-rs">osu-trainer</a></span><span>Règle la vitesse et la difficulté des niveaux du jeu osu!. Réécriture en Rust d'un outil existant.</span><span class="tech">Rust</span></li>
-      <li><span class="name">Carnet d'entretien</span><span>Le carnet papier de la voiture remplacé par une appli, avec QR code et rappels.</span><span class="tech">React Native, Expo</span></li>
-      <li><span class="name">Jeu d'horreur</span><span>De l'idée de départ au jeu jouable.</span><span class="tech">Unity, C#</span></li>
-    </ul>
-  </section>
-
-  <section class="wrap" id="parcours">
+  <section class="suite" id="parcours">
     <h2>Parcours</h2>
-    <ul class="rows path">
-      <li><span class="when">Avril à mai 2026</span><span><strong>Ingénieur logiciel, stage</strong><br>SLB, Montpellier</span><span class="tech">C#, .NET, WPF, MVVM</span></li>
-      <li><span class="when">Étés 2024, 2025 et 2026</span><span><strong>Opérateur assemblage de câbles</strong><br>Axon' Cable, emploi saisonnier</span><span></span></li>
-      <li><span class="when">2024 à 2027</span><span><strong>Licence informatique</strong><br>Université de Reims Champagne-Ardenne</span><span class="tech">Troisième année en cours</span></li>
+    <div class="trois">
+      <div><p class="doux">Avril à mai 2026, 2 mois</p><h3>Ingénieur logiciel, stage</h3><p><b>SLB, Montpellier</b></p><p>J'ai développé et restructuré des composants d'interface pour une application de bureau. C#, .NET, WPF, MVVM.</p></div>
+      <div><p class="doux">Étés 2024, 2025 et 2026</p><h3>Opérateur d'assemblage de câbles</h3><p><b>Axon' Cable</b></p><p>Assemblage et contrôle qualité, en équipe sur ligne de production.</p></div>
+      <div><p class="doux">2024 à 2027</p><h3>Licence informatique</h3><p><b>Université de Reims Champagne-Ardenne</b></p><p>Troisième année en cours.</p></div>
+    </div>
+    <h3 class="titre">Compétences</h3>
+    <ul class="liste">
+      <li><b>C# et .NET</b><span>Stage chez SLB, Wonder Parks Tycoon, jeu d'horreur sous Unity</span></li>
+      <li><b>Rust</b><span>SCode, osu-trainer</span></li>
+      <li><b>Python</b><span>Première version de SCode, cours d'apprentissage automatique</span></li>
+      <li><b>C et C++</b><span>Saccage tout !, prototype de jeu en cubes avec raylib</span></li>
+      <li><b>Java</b><span>Cours de licence : programmation répartie, Swing, JavaFX, Gradle</span></li>
+      <li><b>Web et mobile</b><span>TypeScript, React, React Native, HTML et CSS</span></li>
+      <li><b>Outils</b><span>Git, GitHub Actions, Azure DevOps, bases de données</span></li>
+      <li><b>Langues</b><span>Français, anglais (B2)</span></li>
     </ul>
-
-    <h3 class="sub">Compétences</h3>
-    <dl class="skills">
-      <div><dt>Langages</dt><dd>C# et .NET, Java, Python, C et C++, HTML et CSS</dd></div>
-      <div><dt>Interfaces</dt><dd>WPF, JavaFX, Swing, PyQt6, React Native</dd></div>
-      <div><dt>Outils</dt><dd>Git, Azure DevOps, Gradle, bases de données, Unity</dd></div>
-      <div><dt>Langues</dt><dd>Français, anglais (B2)</dd></div>
-    </dl>
-
-    <h3 class="sub">Hors du code</h3>
-    <p class="off">Je joue aux échecs, et à osu!, un jeu de rythme : <a href="https://osu.ppy.sh/users/23559628"><strong><span id="osu-world">4 960</span><sup>e</sup> mondial</strong> et <span id="osu-country">150</span><sup>e</sup> français</a> <span class="fresh" id="osu-date">(novembre 2026)</span>.</p>
+    <h3 class="titre">Et aussi</h3>
+    <ul class="liste">
+      <li><b>Apprendre les langues</b><span>Japonais, espagnol, coréen, russe ou chinois, avec des cartes à réviser à intervalles espacés.</span><span class="doux">TypeScript, React</span></li>
+      <li><b><a href="https://antoninmichelq.github.io/TasteTok/">TasteTok</a></b><span>Des vidéos de plats qui deviennent des recettes. Projet de création d'entreprise à quatre : j'ai fait le prototype.</span><span class="doux">Prototype web</span></li>
+      <li><b>Carnet d'entretien</b><span>Le carnet papier de la voiture remplacé par une appli, avec QR code et rappels.</span><span class="doux">React Native, Expo</span></li>
+      <li><b>Jeu d'horreur</b><span>Conçu et programmé de l'idée de départ au jeu jouable.</span><span class="doux">Unity, C#</span></li>
+    </ul>
+    <p class="ia doux">Sur mes projets personnels, je travaille avec des assistants de code comme Claude Code, surtout sur Saccage tout ! et osu-trainer.</p>
+    <h3 class="titre">Hors du code</h3>
+    <p class="rang"><a href="https://osu.ppy.sh/users/23559628"><span id="osu-world">4&#8239;960</span><sup>e</sup> mondial à osu!</a></p>
+    <p>Un jeu de rythme, où je suis aussi <span id="osu-country">150</span><sup>e</sup> français <span class="doux" id="osu-date">(novembre 2026)</span>. Je joue également aux échecs.</p>
   </section>
 
-  <section class="wrap contact" id="contact">
-    <h2>Un stage, un projet, une question ?</h2>
-    <p class="mail"><a id="mail" href="mailto:antoninm98@gmail.com">antoninm98@gmail.com</a></p>
-    <p class="actions"><button class="btn" type="button" id="copy">Copier l'adresse</button><a class="link" href="https://github.com/AntoninMichelq">GitHub</a><span class="fresh" id="status" role="status"></span></p>
+  <section class="fin" id="contact">
+    <h2>Un stage à proposer&nbsp;?</h2>
+    <p><a class="mail" id="mail" href="mailto:antoninm98@gmail.com">antoninm98@gmail.com</a></p>
+    <p class="cherche">Du développement logiciel, de préférence en C# et .NET, ou de la programmation de jeux. Convention avec l'université, 8 semaines.</p>
+    <div class="boutons"><button class="btn" type="button" id="copier" hidden>Copier l'adresse</button><a class="lien" href="cv-antonin-michel.pdf">CV en PDF</a><a class="lien" href="https://github.com/AntoninMichelq">GitHub</a><span role="status" id="etat"></span></div>
   </section>
 </main>
+<footer class="fin pied"><span>© 2026 Antonin Michel</span><a href="#haut">Haut de page</a></footer>
 
-<footer class="wrap foot"><span>© 2026 Antonin Michel</span><a href="#haut">Haut de page</a></footer>
-<script src="app.js" defer></script>
+<dialog id="code" aria-labelledby="code-titre"><h2 id="code-titre"></h2><div id="code-corps"></div><button class="btn" type="button" data-fermer>Fermer</button></dialog>
+<dialog id="cinema" aria-label="Bande-annonce de Saccage tout !"><video id="film" controls playsinline preload="none" width="1280" height="720"></video><button class="btn" type="button" data-fermer>Fermer</button></dialog>
+<script src="app.js" defer onerror="document.documentElement.classList.remove('anime')"></script>
 </body>
 </html>

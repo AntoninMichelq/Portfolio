@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-antonin-michel.vercel.app/sitemap.xml
