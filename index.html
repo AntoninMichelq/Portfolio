@@ -30,7 +30,7 @@
 <header class="tete"><a href="#haut">Antonin Michel</a><nav aria-label="Menu"><a href="#wonder">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav></header>
 
 <main>
-  <div id="voyage">
+  <div id="voyage" style="--arrets: 7">
     <div class="scene" id="scene">
       <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -134,6 +134,24 @@
         </div>
       </article>
 
+      <article class="arret projet" id="tippy" style="--fond: #ffd63f; --encre: #4b1d6b">
+        <h2>Tippy Tribe</h2>
+        <div class="cadre"><img src="img/tippy-tribe.webp" alt="Des copains en forme de cubes fêtent leur arrivée sur une falaise au coucher du soleil" width="1120" height="630" loading="lazy"></div>
+        <div class="fiche">
+          <p>Un jeu à un doigt : on empile sa tribu, on relâche, et la tour bascule pour devenir un pont.</p>
+          <p class="tech">Three.js, Blender<br>Gratuit, dans le navigateur</p>
+          <div class="boutons"><a class="btn" href="https://tippy-tribe.vercel.app/">Jouer maintenant</a>
+            <details><summary class="lien">Dans le jeu</summary>
+              <div class="dedans"><ul>
+                <li>80 niveaux dans 8 mondes, et une course sans fin différente chaque jour.</li>
+                <li>20 copains à débloquer, chacun avec son pouvoir.</li>
+                <li>Il s'installe sur l'écran d'accueil du téléphone et se joue hors ligne.</li>
+              </ul><p class="doux">Réalisé avec Claude Code.</p></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
       <div class="commandes" id="commandes" hidden><button type="button" id="pause">Pause</button><nav id="pas" aria-label="Aller à un projet"></nav></div>
     </div>
   </div>
@@ -162,8 +180,9 @@
       <li><b><a href="https://antoninmichelq.github.io/TasteTok/">TasteTok</a></b><span>Des vidéos de plats qui deviennent des recettes. Projet de création d'entreprise à quatre : j'ai fait le prototype.</span><span class="doux">Prototype web</span></li>
       <li><b>Carnet d'entretien</b><span>Le carnet papier de la voiture remplacé par une appli, avec QR code et rappels.</span><span class="doux">React Native, Expo</span></li>
       <li><b>Jeu d'horreur</b><span>Conçu et programmé de l'idée de départ au jeu jouable.</span><span class="doux">Unity, C#</span></li>
+      <li><b><a href="https://github.com/AntoninMichelq/Portfolio">Ce portfolio</a></b><span>Une galerie 3D qui défile vers la droite, écrite sans bibliothèque.</span><span class="doux">JavaScript, WebGL</span></li>
     </ul>
-    <p class="ia doux">Sur mes projets personnels, je travaille avec des assistants de code comme Claude Code, surtout sur Saccage tout ! et osu-trainer.</p>
+    <p class="ia doux">Sur mes projets personnels, je travaille avec des assistants de code comme Claude Code, surtout sur Saccage tout !, osu-trainer, Tippy Tribe et ce portfolio.</p>
     <h3 class="titre">Hors du code</h3>
     <p class="rang"><a href="https://osu.ppy.sh/users/23559628"><span id="osu-world">4&#8239;960</span><sup>e</sup> mondial à osu!</a></p>
     <p>Un jeu de rythme, où je suis aussi <span id="osu-country">150</span><sup>e</sup> français <span class="doux" id="osu-date">(novembre 2026)</span>. Je joue également aux échecs.</p>

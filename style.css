@@ -56,7 +56,7 @@ summary::-webkit-details-marker { display: none; }
   .anime { scroll-snap-type: y proximity; }
   .anime .tete { position: fixed; pointer-events: none; }
   .anime .tete a { pointer-events: auto; }
-  .anime #voyage { position: relative; height: 600vh; height: 600lvh; background: var(--fond); }
+  .anime #voyage { position: relative; height: calc(var(--arrets) * 100vh); height: calc(var(--arrets) * 100lvh); background: var(--fond); }
   .anime .halte { position: absolute; left: 0; width: 1px; height: 100vh; height: 100lvh; scroll-snap-align: start; }
   .anime .scene { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: clip; background: var(--fond); color: var(--encre); }
   .anime #gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
@@ -96,8 +96,11 @@ summary::-webkit-details-marker { display: none; }
   .anime .cadre { right: 20px; left: 20px; width: auto; top: 26svh; transform: translateY(-38%); }
   .anime .haut .cadre { left: 50%; right: auto; height: 33svh; top: 26svh; transform: translate(-50%, -46%); }
   .commandes { right: 12px; left: 12px; justify-content: space-between; bottom: calc(.8svh + var(--cale)); }
-  #pas button { min-width: 0; width: 40px; }
+  #pas { flex: 0 1 auto; }
+  #pas button { min-width: 0; width: 40px; flex: 0 1 40px; }
 }
+
+@media screen and (max-width: 350px) { .tete { font-size: .8125rem; } .btn { padding-inline: 15px; } .boutons { column-gap: 14px; } }
 
 /* Téléphone couché */
 @media screen and (max-height: 560px) and (min-aspect-ratio: 1/1) {

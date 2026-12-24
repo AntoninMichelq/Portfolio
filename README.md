@@ -15,13 +15,13 @@ Sur ordinateur et sur téléphone, on descend dans la page et les projets défil
 
 ## Liens directs
 
-`/#wonder`, `/#scode`, `/#saccage`, `/#suite` et `/#osu` ouvrent le site sur un projet : pratique dans une candidature.
+`/#wonder`, `/#scode`, `/#saccage`, `/#suite`, `/#osu` et `/#tippy` ouvrent le site sur un projet : pratique dans une candidature.
 
 ## Ajouter un projet
 
 1. Dans `index.html`, copier un `<article class="arret projet">` et changer l'`id`, les textes et les couleurs.
 2. Dans `app.js`, ajouter une ligne à `MONDES` (particules) et une à `IMAGES`, dans le même ordre.
-3. Dans `style.css`, remplacer `600vh` et `600lvh` par 100 fois le nombre d'arrêts.
+3. Dans `index.html`, augmenter `--arrets` (accueil compris) sur `<div id="voyage">`.
 
 ## Refaire le CV en PDF
 

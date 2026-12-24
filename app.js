@@ -46,8 +46,8 @@ fetch('/api/osu').then((r) => (r.ok ? r.json() : null)).then((o) => {
 
 // ---------- Galerie ----------
 if (ANIME) {
-// Particules de chaque arrêt : forme (0 patte, 1 curseur, 2 os, 3 bille, 4 cercle) et teintes.
-const MONDES = [[4, '#a9cb8a', '#e9f3dd'], [0, '#d9822b', '#ffc583'], [1, '#dcebc8', '#4f7a43'], [2, '#f7efe2', '#3f958d'], [3, '#ff5268', '#46c4ff', '#ffd24a', '#54dd8c'], [4, '#ffc1d6', '#ffffff']];
+// Particules de chaque arrêt : forme (0 patte, 1 curseur, 2 os, 3 bille, 4 cercle, 5 cube avec des yeux) et teintes.
+const MONDES = [[4, '#a9cb8a', '#e9f3dd'], [0, '#d9822b', '#ffc583'], [1, '#dcebc8', '#4f7a43'], [2, '#f7efe2', '#3f958d'], [3, '#ff5268', '#46c4ff', '#ffd24a', '#54dd8c'], [4, '#ffc1d6', '#ffffff'], [5, '#ff6f61', '#22b45c', '#8b5cf6', '#ff9a3d']];
 const voyage = $('voyage'), scene = $('scene'), panneaux = [...document.querySelectorAll('.arret')], N = panneaux.length;
 MONDES.forEach((m, i) => { m.forme = m[0]; m.teintes = m.slice(1); m.fond = panneaux[i].style.getPropertyValue('--fond').trim(); m.encre = panneaux[i].style.getPropertyValue('--encre').trim(); });
 // Les adresses comme /#saccage visent un repère dans le défilement, pas le panneau lui-même.
@@ -91,12 +91,13 @@ if (gl) {
      void main(){ float pr=a.z; vec2 q=vec2(a.x*ecran.x*.62-dx*ecran.x*(.7+pr*.9), a.y*ecran.y*.62); q.y-=mod(t*(10.+pr*26.)+a.w*400.,ecran.y*1.3); q.y+=step(q.y,-ecran.y*.65)*ecran.y*1.3; q.x+=sin(t*.6+a.w*6.283)*16.*pr; vec2 d=q-m; q+=normalize(d+.01)*exp(-dot(d,d)/26000.)*70.; vc=c; ang=a.w*6.283+t*(a.w-.5)*1.1; fr=pr; gl_Position=vec4(q/(ecran*.5),0.,1.); gl_PointSize=(12.+pr*pr*52.)*dpr; }`,
     `varying vec3 vc; varying float ang; varying float fr; uniform float forme,al;
      float cercle(vec2 q,float r){return length(q)-r;} float ell(vec2 q,vec2 r){return (length(q/r)-1.)*min(r.x,r.y);}
-     void main(){ vec2 q=(gl_PointCoord-.5)*2.; q.y=-q.y; float c=cos(ang),s=sin(ang); if(forme!=3.) q=mat2(c,s,-s,c)*q; float d; vec3 k=vc;
+     void main(){ vec2 q=(gl_PointCoord-.5)*2.; q.y=-q.y; float A=forme>4.5?sin(ang)*.4:ang,c=cos(A),s=sin(A); if(forme!=3.) q=mat2(c,s,-s,c)*q; float d; vec3 k=vc;
       if(forme<.5){ d=ell(q-vec2(0.,-.28),vec2(.42,.34)); d=min(d,ell(q-vec2(-.55,.14),vec2(.15,.21))); d=min(d,ell(q-vec2(-.2,.44),vec2(.15,.22))); d=min(d,ell(q-vec2(.2,.44),vec2(.15,.22))); d=min(d,ell(q-vec2(.55,.14),vec2(.15,.21))); }
       else if(forme<1.5){ vec2 e=abs(q)-vec2(.09,.62); d=max(e.x,e.y); }
       else if(forme<2.5){ vec2 e=abs(q); d=max(e.x-.52,e.y-.15); d=min(d,length(e-vec2(.58,.19))-.25); }
       else if(forme<3.5){ d=cercle(q,.86); float l=max(0.,1.-length(q-vec2(-.28,.34))*1.05); k=vc*(.55+.6*l)+pow(l,7.)*.8; }
-      else d=abs(cercle(q,.7))-.075;
+      else if(forme<4.5) d=abs(cercle(q,.7))-.075;
+      else { d=length(max(abs(q)-.42,0.))-.2; vec2 e=vec2(abs(q.x)-.25,q.y-.1); k=mix(vec3(1.),k,smoothstep(.17,.2,length(e))); k=mix(vec3(.16,.06,.27),k,smoothstep(.08,.11,length(e+vec2(0.,.02)))); }
       float f=1.-smoothstep(-.05,.03,d); f*=al*mix(.55,1.,fr); gl_FragColor=vec4(k,1.)*f; }`);
   const tampon = (d, idx) => { const b = gl.createBuffer(), t = idx ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER; gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; };
   const plein = tampon(new Float32Array([-1, -1, 3, -1, -1, 3]));
@@ -108,8 +109,8 @@ if (gl) {
     const im = new Image(); im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); if (gl2) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } o.r = im.width / im.height; o.pret = true; }; im.src = src;
     if (film) { const v = document.createElement('video'); v.src = film; v.muted = v.loop = v.playsInline = true; v.preload = 'none'; o.film = v; } return o; };
   // Les plans : ancrés sur le cadre de leur projet, en largeurs de cadre.
-  const net = innerWidth > 900 && devicePixelRatio > 1.2, IMAGES = [['img/wonder-zoo.webp', 'img/wonder-nuit.webp', 'img/wonder-aquarium.webp'], [innerWidth < 760 ? 'img/scode-debogueur-mobile.webp' : net ? 'img/scode-debogueur.webp' : 'img/scode-debogueur-1120.webp', 'img/scode-1120.webp'], ['img/saccage.webp'], ['img/suite-de-six.webp'], ['img/osu-trainer.webp']];
-  const plans = IMAGES.flatMap((l, i) => l.map((s, k) => ({ i: i + 1, k, tex: texture(s, i === 2 && 'video/saccage-jeu.mp4'), haut: i === 0 })));
+  const net = innerWidth > 900 && devicePixelRatio > 1.2, IMAGES = [['img/wonder-zoo.webp', 'img/wonder-nuit.webp', 'img/wonder-aquarium.webp'], [innerWidth < 760 ? 'img/scode-debogueur-mobile.webp' : net ? 'img/scode-debogueur.webp' : 'img/scode-debogueur-1120.webp', 'img/scode-1120.webp'], ['img/saccage.webp'], ['img/suite-de-six.webp'], ['img/osu-trainer.webp'], ['img/tippy-tribe.webp', 'img/tippy-tribu.webp']], FILMS = { 2: 'video/saccage-jeu.mp4', 5: 'video/tippy-tribe.mp4' };
+  const plans = IMAGES.flatMap((l, i) => l.map((s, k) => ({ i: i + 1, k, tex: texture(s, !k && FILMS[i]), haut: i === 0 })));
   const cadres = [...document.querySelectorAll('.cadre')]; let boites = [], libre = { y: 0, h: 1 };
   const mesurer = () => { const r = scene.getBoundingClientRect(); W = r.width; H = r.height; D = Math.min(devicePixelRatio || 1, 2); toile.width = W * D; toile.height = H * D; gl.viewport(0, 0, toile.width, toile.height); boites = cadres.map((c) => { let x = c.offsetLeft, y = c.offsetTop; const m = new DOMMatrix(getComputedStyle(c).transform); return { x: x + m.e + c.offsetWidth / 2 - W / 2, y: H / 2 - (y + m.f + c.offsetHeight / 2), w: c.offsetWidth, h: c.offsetHeight }; });
     // Sur téléphone, l'image occupe la place réellement libre au-dessus du titre, et l'éventail celle entre le nom et le texte.
@@ -131,7 +132,7 @@ if (gl) {
       // Position dans la file, puis position dans l'éventail de l'accueil.
       const X = x + e * W * (e < 0 ? 1.3 : 1), R = r - borne(e, -1.4, 1.4) * .62, Z = z - Math.abs(borne(e, -1.6, 1.6)) * 330;
       if (u >= 1) return { q, w, h, x: X, y, z: Z, r: R, voile: 0 };
-      const rang = q.i - 1, seul = q.k === 0, hh = petit ? Math.min(W * .56, libre.h * .92) : Math.min(W * .235, H * .44) * 1.36, hw = hh / (petit ? 1.2 : 1.36), hx = (petit ? -W * .2 : W * .07) + rang * (petit ? W * .135 : W * .092), hy = (petit ? libre.y : -H * .005) + (rang - (petit ? 1 : 2)) * (petit ? hh * .05 : H * .022), hz = 60 - rang * 60;
+      const rang = q.i - 1, seul = q.k === 0, hh = petit ? Math.min(W * .56, libre.h * .92) : Math.min(W * .235, H * .44) * 1.36, hw = hh / (petit ? 1.2 : 1.36), hx = (petit ? -W * .2 : W * .07) + rang * (petit ? W * .108 : W * .076), hy = (petit ? libre.y : -H * .005) + (rang - (petit ? 1 : 2)) * (petit ? hh * .05 : H * .022), hz = 60 - rang * 60;
       const g = rang === 0 ? u : doux(borne(p * 1.25));
       return { q, w: mix(hw, w, g), h: mix(hh, h, g), x: mix(hx, X, g), y: mix(hy, y, g), z: mix(hz, Z, g), r: mix(-.74 + rang * .05, R, g) - (1 - g) * sx * .12, voile: 0, cache: !seul && g < .15, al: seul ? 1 : g };
     }).filter((o) => !o.cache && Math.abs(o.x) - o.w < W * .8).sort((a, b) => a.z - b.z);
